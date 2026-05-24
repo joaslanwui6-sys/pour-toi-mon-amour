@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour toi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffb3c1; /* Fond général rose */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: #4a4a4a;
+        }
+
+        .container {
+            text-align: center;
+            background: #ffe6e6; /* Fond de la boîte également en rose clair */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        h2 {
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px 20px;
+            margin: 10px 0;
+            border: 2px solid #ff85a1;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            background-color: white;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #d63384;
+        }
+
+        button {
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #b8216b;
+            transform: scale(1.05);
+        }
+
+        /* Étape 2 : Message d'attente */
+        .waiting-zone {
+            display: none;
+            font-size: 22px;
+            color: #b8216b;
+            font-weight: bold;
+            animation: pulse 1s infinite alternate;
+        }
+
+        /* Étape 3 : La nouvelle page finale */
+        .final-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 1s ease;
+        }
+
+        /* Dessin du cœur en CSS */
+        .heart {
+            background-color: #d63384;
+            display: inline-block;
+            height: 100px;
+            margin: 50px 10px;
+            position: relative;
+            transform: rotate(-45deg);
+            width: 100px;
+            animation: beat 0.8s infinite alternate;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: "";
+            background-color: #d63384;
+            border-radius: 50%;
+            height: 100px;
+            position: absolute;
+            width: 100px;
+        }
+
+        .heart:before {
+            top: -50px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 50px;
+            top: 0;
+        }
+
+        .love-text {
+            font-size: 26px;
+            font-weight: bold;
+            color: #d63384;
+            margin-top: 20px;
+        }
+
+        /* Animations */
+        @keyframes beat {
+            0% { transform: rotate(-45deg) scale(1); }
+            100% { transform: rotate(-45deg) scale(1.15); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulse {
+            from { opacity: 0.6; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="formZone">
+            <h2>Bienvenue</h2>
+            <p>Quel est ton nom ?</p>
+            <input type="text" id="nameInput" placeholder="Écris ton nom ici..." autocomplete="off">
+            <br><br>
+            <button onclick="verifierNom()">Valider</button>
+        </div>
+
+        <div id="waitingZone" class="waiting-zone">
+            Patiente un peu marraine...
+        </div>
+
+        <div id="finalPage" class="final-page">
+            <div class="heart"></div>
+            <div class="love-text">Modou</div>
+            <div class="love-text" style="font-size: 22px; margin-top: 10px; color: #b8216b;">Je t'aime marraine</div>
+        </div>
+    </div>
+
+    <script>
+        function verifierNom() {
+            const nom = document.getElementById('nameInput').value.trim();
+            const formZone = document.getElementById('formZone');
+            const waitingZone = document.getElementById('waitingZone');
+            const finalPage = document.getElementById('finalPage');
+
+            // Vérifie si la personne écrit "Chacha" (ou chacha)
+            if (nom.toLowerCase() === "chacha") {
+                
+                // 1. On cache le formulaire et on affiche le texte d'attente
+                formZone.style.display = "none";
+                waitingZone.style.display = "block";
+                
+                // 2. Après 3 secondes, on efface l'attente et on montre le cœur
+                setTimeout(() => {
+                    waitingZone.style.display = "none"; 
+                    finalPage.style.display = "flex";  
+                }, 3000);
+
+            } else if (nom === "") {
+                alert("S'il te plaît, entre un nom !");
+            } else {
+                alert("Nom incorrect.");
+            }
+        }
+
+        // Permet de valider avec la touche Entrée du clavier
+        document.getElementById('nameInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                verifierNom();
+            }
+        });
+    </script>
+
+</body>
+</html>
